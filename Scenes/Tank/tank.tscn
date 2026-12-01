@@ -1,12 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://c5nv74krncllf"]
+[gd_scene load_steps=5 format=3 uid="uid://c5nv74krncllf"]
 
 [ext_resource type="Script" uid="uid://c12x7q3elgkus" path="res://Scenes/Tank/Tank.cs" id="1_gpcfw"]
 [ext_resource type="PackedScene" uid="uid://bcxt404h6ay68" path="res://Scenes/Fish/Fish.tscn" id="2_x633a"]
 [ext_resource type="PackedScene" uid="uid://dde0gcvj156q6" path="res://Scenes/ShopIcon/ShopIcon.tscn" id="3_cvm15"]
 [ext_resource type="PackedScene" uid="uid://dpch5gn1jc36" path="res://Scenes/Shop/Shop.tscn" id="4_cr1fc"]
-
-[sub_resource type="ButtonGroup" id="ButtonGroup_cr1fc"]
-resource_name = "FishShopButtons"
 
 [node name="Tank" type="Control"]
 layout_mode = 3
@@ -20,25 +17,9 @@ size_flags_vertical = 3
 mouse_filter = 2
 script = ExtResource("1_gpcfw")
 fishScene = ExtResource("2_x633a")
+shopWindow = ExtResource("4_cr1fc")
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="CenterContainer"]
-layout_mode = 2
-
-[node name="Shop" parent="CenterContainer/MarginContainer" instance=ExtResource("4_cr1fc")]
-unique_name_in_owner = true
-layout_mode = 2
-fishButtonGroup = SubResource("ButtonGroup_cr1fc")
-
-[node name="ShopIcon" parent="." instance=ExtResource("3_cvm15")]
+[node name="ShopIconMargin" type="MarginContainer" parent="."]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 3
@@ -49,6 +30,11 @@ anchor_bottom = 1.0
 grow_horizontal = 0
 grow_vertical = 0
 scale = Vector2(0.115, 0.115)
-pivot_offset = Vector2(-100, -100)
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 100
 
-[connection signal="Pressed" from="ShopIcon" to="." method="OnShopIconPressed"]
+[node name="ShopIcon" parent="ShopIconMargin" instance=ExtResource("3_cvm15")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[connection signal="Pressed" from="ShopIconMargin/ShopIcon" to="." method="OnShopIconPressed"]

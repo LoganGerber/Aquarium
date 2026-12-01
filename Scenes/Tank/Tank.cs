@@ -6,22 +6,18 @@ public partial class Tank : Control
 	[Export]
 	private PackedScene fishScene;
 
+	[Export]
+	private PackedScene shopWindow;
 
-	private FishManager fishManager;
-	private Shop shop;
+
 	private ShopIcon shopIcon;
-
 
 
 	public override void _Ready()
 	{
 		base._Ready();
 
-		shop = GetNode<Shop>("%Shop");
 		shopIcon = GetNode<ShopIcon>("%ShopIcon");
-
-		DisableShop();
-		shop.ExitButtonPressed += OnShopExitButtonPressed;
 
 		FishManager.Instance.FishAdded += OnFishAdded;
 
@@ -71,13 +67,15 @@ public partial class Tank : Control
 
 	private void EnableShop()
 	{
-		shop.Visible = true;
+		Shop shop = shopWindow.Instantiate<Shop>();
+		shop.ExitButtonPressed += DisableShop;
+
+		AddChild(shop);
 		shopIcon.Visible = false;
 	}
 
 	private void DisableShop()
 	{
-		shop.Visible = false;
 		shopIcon.Visible = true;
 	}
 
