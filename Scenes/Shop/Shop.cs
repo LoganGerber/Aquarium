@@ -1,7 +1,7 @@
 using Godot;
 using System.Collections.Generic;
 
-public partial class Shop : PanelContainer
+public partial class Shop : Window
 {
 	[Signal]
 	public delegate void BuyButtonPressedEventHandler(string selectedFish);
@@ -68,7 +68,7 @@ public partial class Shop : PanelContainer
 			if (fishPrice > currentMoney)
 			{
 				fishButton.Disabled = true;
-				fishButton.FocusMode = FocusModeEnum.None;
+				fishButton.FocusMode = Control.FocusModeEnum.None;
 			}
 
 			fishButtons.Add(fishButton);
@@ -84,7 +84,7 @@ public partial class Shop : PanelContainer
 		fishButtonGroup.Pressed += OnFishSelected;
 
 		buyButton.Disabled = true;
-		buyButton.FocusMode = FocusModeEnum.None;
+		buyButton.FocusMode = Control.FocusModeEnum.None;
 
 		MoneyManager.Instance.MoneyAdded += OnMoneyChanged;
 		MoneyManager.Instance.MoneyRemoved += OnMoneyChanged;
@@ -93,7 +93,7 @@ public partial class Shop : PanelContainer
 	public void OnFishSelected(BaseButton button)
 	{
 		buyButton.Disabled = false;
-		buyButton.FocusMode = FocusModeEnum.All;
+		buyButton.FocusMode = Control.FocusModeEnum.All;
 
 		FishSelection selection = button as FishSelection;
 		selectedFishTexture.Texture = selection.Icon;
@@ -115,6 +115,7 @@ public partial class Shop : PanelContainer
 	public void OnExitButtonPressed()
 	{
 		EmitSignal(SignalName.ExitButtonPressed);
+		QueueFree();
 	}
 
 	public void OnMoneyChanged(int _)
@@ -133,18 +134,18 @@ public partial class Shop : PanelContainer
 			if (fishPrice <= newMoney)
 			{
 				fishButton.Disabled = false;
-				fishButton.FocusMode = FocusModeEnum.All;
+				fishButton.FocusMode = Control.FocusModeEnum.All;
 			}
 			else
 			{
 				fishButton.Disabled = true;
-				fishButton.FocusMode = FocusModeEnum.None;
+				fishButton.FocusMode = Control.FocusModeEnum.None;
 
 				if (fishButton == selectedFish)
 				{
 					fishButton.ButtonPressed = false;
 					buyButton.Disabled = true;
-					buyButton.FocusMode = FocusModeEnum.None;
+					buyButton.FocusMode = Control.FocusModeEnum.None;
 
 					selectedFishTexture.Texture = null;
 					selectedFishName.Text = "";
