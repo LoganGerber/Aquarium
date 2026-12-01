@@ -14,11 +14,16 @@ hoverIcon = ExtResource("3_0ihh0")
 [node name="ShopIconArea" type="Area2D" parent="."]
 unique_name_in_owner = true
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="ShopIconArea"]
-polygon = PackedVector2Array(-238, -219, 235, -219, 235, 221, -238, 221)
-
-[node name="Sprite" type="Sprite2D" parent="ShopIconArea"]
+[node name="AreaCollider" type="CollisionPolygon2D" parent="ShopIconArea"]
 unique_name_in_owner = true
+polygon = PackedVector2Array(-512, -512, 0, -512, 0, 0, -512, 0)
+
+[node name="Texture" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -512.0
+offset_top = -512.0
+mouse_filter = 2
 texture = ExtResource("2_fdfac")
 
 [connection signal="input_event" from="ShopIconArea" to="." method="OnShopIconAreaInputEvent"]

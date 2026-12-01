@@ -15,7 +15,26 @@ public partial class ShopIcon : Control
 
 	private Area2D shopIconArea;
 
-	private Sprite2D sprite;
+	private TextureRect texture;
+
+	private CollisionPolygon2D collider;
+
+
+
+	public Vector2[] CollisionPolygon
+	{
+		get
+		{
+			Vector2[] colliderPoints = collider.Polygon;
+			for (int i = 0; i < colliderPoints.Length; i++)
+			{
+				colliderPoints[i].X *= collider.Scale.X * shopIconArea.Scale.X * Scale.X;
+				colliderPoints[i].Y *= collider.Scale.Y * shopIconArea.Scale.Y * Scale.Y;
+			}
+
+			return colliderPoints;
+		}
+	}
 
 
 	public override void _Ready()
@@ -23,8 +42,10 @@ public partial class ShopIcon : Control
 		base._Ready();
 
 		shopIconArea = GetNode<Area2D>("%ShopIconArea");
-		sprite = GetNode<Sprite2D>("%Sprite");
-		sprite.Texture = defaultIcon;
+		texture = GetNode<TextureRect>("%Texture");
+		collider = GetNode<CollisionPolygon2D>("%AreaCollider");
+
+		texture.Texture = defaultIcon;
 	}
 
 	private void OnShopIconAreaInputEvent(Node _, InputEvent @event, int __)
@@ -40,11 +61,11 @@ public partial class ShopIcon : Control
 
 	private void OnHover()
 	{
-		sprite.Texture = hoverIcon;
+		texture.Texture = hoverIcon;
 	}
 
 	private void OnUnhover()
 	{
-		sprite.Texture = defaultIcon;
+		texture.Texture = defaultIcon;
 	}
 }
