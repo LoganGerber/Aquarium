@@ -4,6 +4,8 @@ public partial class Fish : Node2D
 {
 	private Sprite2D sprite;
 
+	private Window embeddedWindow;
+
 	[Export]
 	private string fishType;
 
@@ -16,11 +18,18 @@ public partial class Fish : Node2D
 	[Export]
 	private double speed;
 
+	[Export]
+	private Vector2I contentSize;
+
 	private bool isHovered;
 
 	private float bobSpeed;
 
 	private float bobPhase;
+
+	private Vector2I mainViewportDisplaySize;
+
+	private int mainViewportScreen = -1;
 
 
 
@@ -90,6 +99,14 @@ public partial class Fish : Node2D
 
 		speed = ConfigManager.Instance.GetFishSpeed(fishType);
 		ConfigManager.Instance.SpeedUpdated += OnSpeedUpdated;
+
+		embeddedWindow = GetNode<Window>("%Window");
+
+		GetWindow().SizeChanged += OnMainWindowSizeChanged;
+		OnMainWindowSizeChanged();
+
+		embeddedWindow.CurrentScreen = GetWindow().CurrentScreen;
+		embeddedWindow.Position = DisplayServer.ScreenGetPosition(embeddedWindow.CurrentScreen) + (DisplayServer.ScreenGetSize(embeddedWindow.CurrentScreen) - embeddedWindow.Size) / 2;
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -146,5 +163,21 @@ public partial class Fish : Node2D
 		{
 			speed = newSpeed;
 		}
+	}
+
+	public void OnMainWindowSizeChanged()
+	{
+		Vector2I windowSize = GetWindow().Size;
+		Vector2I rawSize = GetWindow().ContentScaleSize;
+
+		embeddedWindow.Size = contentSize * (windowSize.X / rawSize.X);
+	}
+
+	public void UpdateWindowLocation()
+	{
+		Vector2 screenTopLeft = DisplayServer.ScreenGetPosition(embeddedWindow.CurrentScreen);
+		Vector2 positionRatio = GlobalPosition / (Vector2)GetWindow().ContentScaleSize;
+		Vector2 mainScreenLocation = positionRatio * (Vector2)DisplayServer.ScreenGetSize(GetWindow().CurrentScreen);
+		embeddedWindow.Position = (Vector2I)(mainScreenLocation + screenTopLeft);
 	}
 }

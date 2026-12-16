@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://bcxt404h6ay68"]
+[gd_scene load_steps=16 format=3 uid="uid://bkv4dgkjm5gn1"]
 
 [ext_resource type="Script" uid="uid://dcgqiqe6kjjb3" path="res://Scenes/Fish/Fish.cs" id="1_r17d5"]
 [ext_resource type="Texture2D" uid="uid://df2o2p0ypk3xt" path="res://Assets/Pixel Gnome Fishing Pack/Salt Water/Anchovy.png" id="2_2ykiy"]
@@ -43,26 +43,48 @@ scale = Vector2(1.5, 1.5)
 script = ExtResource("1_r17d5")
 texture = ExtResource("2_2ykiy")
 outlineTexture = ExtResource("3_g2hud")
+contentSize = Vector2i(28, 26)
 
-[node name="Sprite" type="Sprite2D" parent="."]
+[node name="Window" type="Window" parent="."]
 unique_name_in_owner = true
-position = Vector2(0, 1)
+transparent_bg = true
+canvas_item_default_texture_filter = 0
+physics_object_picking = true
+oversampling_override = 1.0
+size = Vector2i(28, 26)
+unresizable = true
+borderless = true
+transparent = true
+minimize_disabled = true
+maximize_disabled = true
+content_scale_size = Vector2i(28, 26)
+content_scale_mode = 2
+content_scale_aspect = 1
+content_scale_stretch = 1
+
+[node name="Sprite" type="Sprite2D" parent="Window"]
+unique_name_in_owner = true
+position = Vector2(14, 13)
+scale = Vector2(1.5, 1.5)
 texture = ExtResource("2_2ykiy")
 
-[node name="BTPlayer" type="BTPlayer" parent="."]
+[node name="BTPlayer" type="BTPlayer" parent="Window"]
 behavior_tree = SubResource("BehaviorTree_g2hud")
+agent_node = NodePath("../..")
 blackboard_plan = SubResource("BlackboardPlan_vddew")
 
-[node name="FishArea" type="Area2D" parent="."]
+[node name="FishArea" type="Area2D" parent="Window"]
 unique_name_in_owner = true
+position = Vector2(14, 13)
+scale = Vector2(1.5, 1.5)
 collision_mask = 0
-monitoring = false
+monitorable = false
 
-[node name="Collider" type="CollisionShape2D" parent="FishArea"]
+[node name="Collider" type="CollisionShape2D" parent="Window/FishArea"]
 unique_name_in_owner = true
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_q28ix")
 
-[connection signal="input_event" from="FishArea" to="." method="OnFishAreaInputEvent"]
-[connection signal="mouse_entered" from="FishArea" to="." method="OnMouseEntered"]
-[connection signal="mouse_exited" from="FishArea" to="." method="OnMouseExited"]
+[connection signal="input_event" from="Window/FishArea" to="." method="OnFishAreaInputEvent"]
+[connection signal="mouse_entered" from="Window/FishArea" to="." method="OnMouseEntered"]
+[connection signal="mouse_exited" from="Window/FishArea" to="." method="OnMouseExited"]
