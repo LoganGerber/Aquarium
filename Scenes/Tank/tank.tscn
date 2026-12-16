@@ -1,7 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://c5nv74krncllf"]
+[gd_scene load_steps=6 format=3 uid="uid://divdu2j1cjtll"]
 
 [ext_resource type="Script" uid="uid://c12x7q3elgkus" path="res://Scenes/Tank/Tank.cs" id="1_gpcfw"]
-[ext_resource type="PackedScene" uid="uid://bcxt404h6ay68" path="res://Scenes/Fish/Fish.tscn" id="2_x633a"]
+[ext_resource type="PackedScene" uid="uid://bkv4dgkjm5gn1" path="res://Scenes/Fish/Fish.tscn" id="2_x633a"]
 [ext_resource type="PackedScene" uid="uid://dde0gcvj156q6" path="res://Scenes/ShopIcon/ShopIcon.tscn" id="3_cvm15"]
 [ext_resource type="PackedScene" uid="uid://dpch5gn1jc36" path="res://Scenes/Shop/Shop.tscn" id="4_cr1fc"]
 
