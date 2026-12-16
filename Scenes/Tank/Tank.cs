@@ -6,52 +6,24 @@ public partial class Tank : Control
 	[Export]
 	private PackedScene fishScene;
 
-	[Export]
-	private PackedScene shopWindow;
 
-
+	private FishManager fishManager;
+	private Shop shop;
 	private ShopIcon shopIcon;
+
 
 
 	public override void _Ready()
 	{
 		base._Ready();
 
+		shop = GetNode<Shop>("%Shop");
 		shopIcon = GetNode<ShopIcon>("%ShopIcon");
 
+		DisableShop();
+		shop.ExitButtonPressed += OnShopExitButtonPressed;
+
 		FishManager.Instance.FishAdded += OnFishAdded;
-
-		Vector2[] shopButtonPolygon = shopIcon.CollisionPolygon;
-		MarginContainer shopIconMargin = GetNode<MarginContainer>("%ShopIconMargin");
-
-		Window gameWindow = GetWindow();
-		float windowScaleX = (float)gameWindow.Size.X / gameWindow.ContentScaleSize.X;
-		float windowScaleY = (float)gameWindow.Size.Y / gameWindow.ContentScaleSize.Y;
-
-		float minX = float.PositiveInfinity, minY = float.PositiveInfinity, maxX = float.NegativeInfinity, maxY = float.NegativeInfinity;
-
-		for (int i = 0; i < shopButtonPolygon.Length; i++)
-		{
-			shopButtonPolygon[i].X *= shopIconMargin.Scale.X;
-			shopButtonPolygon[i].Y *= shopIconMargin.Scale.Y;
-
-			shopButtonPolygon[i].X += shopIconMargin.GlobalPosition.X;
-			shopButtonPolygon[i].Y += shopIconMargin.GlobalPosition.Y;
-
-			if (shopButtonPolygon[i].X < minX)
-				minX = shopButtonPolygon[i].X;
-			if (shopButtonPolygon[i].Y < minY)
-				minY = shopButtonPolygon[i].Y;
-			if (shopButtonPolygon[i].X > maxX)
-				maxX = shopButtonPolygon[i].X;
-			if (shopButtonPolygon[i].Y > maxY)
-				maxY = shopButtonPolygon[i].Y;
-
-			shopButtonPolygon[i].X *= windowScaleX;
-			shopButtonPolygon[i].Y *= windowScaleY;
-		}
-
-		GetWindow().MousePassthroughPolygon = shopButtonPolygon;
 	}
 
 	public void OnShopIconPressed()
@@ -67,15 +39,13 @@ public partial class Tank : Control
 
 	private void EnableShop()
 	{
-		Shop shop = shopWindow.Instantiate<Shop>();
-		shop.ExitButtonPressed += DisableShop;
-
-		AddChild(shop);
+		shop.Visible = true;
 		shopIcon.Visible = false;
 	}
 
 	private void DisableShop()
 	{
+		shop.Visible = false;
 		shopIcon.Visible = true;
 	}
 

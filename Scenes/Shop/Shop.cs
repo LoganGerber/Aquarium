@@ -1,7 +1,7 @@
 using Godot;
 using System.Collections.Generic;
 
-public partial class Shop : Window
+public partial class Shop : PanelContainer
 {
 	[Signal]
 	public delegate void BuyButtonPressedEventHandler(string selectedFish);
@@ -68,7 +68,7 @@ public partial class Shop : Window
 			if (fishPrice > currentMoney)
 			{
 				fishButton.Disabled = true;
-				fishButton.FocusMode = Control.FocusModeEnum.None;
+				fishButton.FocusMode = FocusModeEnum.None;
 			}
 
 			fishButtons.Add(fishButton);
@@ -84,7 +84,7 @@ public partial class Shop : Window
 		fishButtonGroup.Pressed += OnFishSelected;
 
 		buyButton.Disabled = true;
-		buyButton.FocusMode = Control.FocusModeEnum.None;
+		buyButton.FocusMode = FocusModeEnum.None;
 
 		MoneyManager.Instance.MoneyAdded += OnMoneyChanged;
 		MoneyManager.Instance.MoneyRemoved += OnMoneyChanged;
@@ -93,7 +93,7 @@ public partial class Shop : Window
 	public void OnFishSelected(BaseButton button)
 	{
 		buyButton.Disabled = false;
-		buyButton.FocusMode = Control.FocusModeEnum.All;
+		buyButton.FocusMode = FocusModeEnum.All;
 
 		FishSelection selection = button as FishSelection;
 		selectedFishTexture.Texture = selection.Icon;
@@ -115,7 +115,6 @@ public partial class Shop : Window
 	public void OnExitButtonPressed()
 	{
 		EmitSignal(SignalName.ExitButtonPressed);
-		QueueFree();
 	}
 
 	public void OnMoneyChanged(int _)
@@ -134,18 +133,18 @@ public partial class Shop : Window
 			if (fishPrice <= newMoney)
 			{
 				fishButton.Disabled = false;
-				fishButton.FocusMode = Control.FocusModeEnum.All;
+				fishButton.FocusMode = FocusModeEnum.All;
 			}
 			else
 			{
 				fishButton.Disabled = true;
-				fishButton.FocusMode = Control.FocusModeEnum.None;
+				fishButton.FocusMode = FocusModeEnum.None;
 
 				if (fishButton == selectedFish)
 				{
 					fishButton.ButtonPressed = false;
 					buyButton.Disabled = true;
-					buyButton.FocusMode = Control.FocusModeEnum.None;
+					buyButton.FocusMode = FocusModeEnum.None;
 
 					selectedFishTexture.Texture = null;
 					selectedFishName.Text = "";
