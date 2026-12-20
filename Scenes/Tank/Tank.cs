@@ -8,8 +8,6 @@ public partial class Tank : Control
 
 
 	private FishManager fishManager;
-	private Shop shop;
-	private ShopIcon shopIcon;
 
 
 
@@ -17,31 +15,9 @@ public partial class Tank : Control
 	{
 		base._Ready();
 
-		shop = GetNode<Shop>("%Shop");
-		shopIcon = GetNode<ShopIcon>("%ShopIcon");
-
-		DisableShop();
-
 		FishManager.Instance.FishAdded += OnFishAdded;
 	}
 
-	public void OnShopIconPressed()
-	{
-		EnableShop();
-	}
-
-
-	private void EnableShop()
-	{
-		shop.Visible = true;
-		shopIcon.Visible = false;
-	}
-
-	private void DisableShop()
-	{
-		shop.Visible = false;
-		shopIcon.Visible = true;
-	}
 
 	private void OnFishAdded(FishData fishData)
 	{
