@@ -21,7 +21,6 @@ public partial class Tank : Control
 		shopIcon = GetNode<ShopIcon>("%ShopIcon");
 
 		DisableShop();
-		shop.ExitButtonPressed += OnShopExitButtonPressed;
 
 		FishManager.Instance.FishAdded += OnFishAdded;
 	}
@@ -29,11 +28,6 @@ public partial class Tank : Control
 	public void OnShopIconPressed()
 	{
 		EnableShop();
-	}
-
-	public void OnShopExitButtonPressed()
-	{
-		DisableShop();
 	}
 
 

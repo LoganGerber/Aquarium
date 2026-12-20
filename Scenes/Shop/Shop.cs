@@ -6,9 +6,6 @@ public partial class Shop : PanelContainer
 	[Signal]
 	public delegate void BuyButtonPressedEventHandler(string selectedFish);
 
-	[Signal]
-	public delegate void ExitButtonPressedEventHandler();
-
 
 	[Export]
 	private PackedScene fishSelectionScene;
@@ -19,8 +16,6 @@ public partial class Shop : PanelContainer
 	private GridContainer optionsGrid;
 
 	private Button buyButton;
-
-	private Button exitButton;
 
 	private List<FishSelection> fishButtons;
 
@@ -48,7 +43,6 @@ public partial class Shop : PanelContainer
 		costText = GetNode<Label>("%CostText");
 		selectedFishCost = GetNode<Label>("%SelectedFishCost");
 		buyButton = GetNode<Button>("%BuyButton");
-		exitButton = GetNode<Button>("%ExitButton");
 
 		string[] allFishTypes = ConfigManager.Instance.GetAllFishTypes();
 		int currentMoney = MoneyManager.Instance.GetCurrentMoney();
@@ -110,11 +104,6 @@ public partial class Shop : PanelContainer
 		{
 			FishManager.Instance.AddFish(fishType);
 		}
-	}
-
-	public void OnExitButtonPressed()
-	{
-		EmitSignal(SignalName.ExitButtonPressed);
 	}
 
 	public void OnMoneyChanged(int _)

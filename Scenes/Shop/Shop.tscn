@@ -116,12 +116,4 @@ size_flags_horizontal = 3
 size_flags_vertical = 4
 text = "Buy"
 
-[node name="ExitButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-text = "Exit"
-
 [connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/BuyButton" to="." method="OnBuyButtonPressed"]
-[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/ExitButton" to="." method="OnExitButtonPressed"]
