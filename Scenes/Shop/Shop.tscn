@@ -19,8 +19,11 @@ VScrollBar/styles/grabber = SubResource("StyleBoxFlat_lgpxb")
 
 [node name="Shop" type="PanelContainer"]
 custom_minimum_size = Vector2(600, 0)
-offset_right = 800.0
-offset_bottom = 373.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_vauai")
 script = ExtResource("1_lgpxb")
 fishSelectionScene = ExtResource("2_ora3x")

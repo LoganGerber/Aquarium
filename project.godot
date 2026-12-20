@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Aquarium"
-run/main_scene="uid://divdu2j1cjtll"
+run/main_scene="uid://dpch5gn1jc36"
 config/features=PackedStringArray("4.5", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -42,9 +42,11 @@ gdscript/warnings/enum_variable_without_default=2
 
 [display]
 
-window/size/viewport_width=1920
-window/size/viewport_height=1080
-window/size/mode=3
+window/size/viewport_width=800
+window/size/viewport_height=400
+window/size/resizable=false
+window/size/window_width_override=1000
+window/size/window_height_override=500
 window/energy_saving/keep_screen_on=false
 window/subwindows/embed_subwindows=false
 window/stretch/mode="canvas_items"
