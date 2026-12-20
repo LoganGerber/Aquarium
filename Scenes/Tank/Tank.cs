@@ -1,14 +1,10 @@
 using Godot;
 using System;
 
-public partial class Tank : Control
+public partial class Tank : Node
 {
 	[Export]
 	private PackedScene fishScene;
-
-
-	private FishManager fishManager;
-
 
 
 	public override void _Ready()
