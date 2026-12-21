@@ -39,7 +39,6 @@ radius = 8.0
 height = 18.0
 
 [node name="Fish" type="Node2D"]
-scale = Vector2(1.5, 1.5)
 script = ExtResource("1_r17d5")
 texture = ExtResource("2_2ykiy")
 outlineTexture = ExtResource("3_g2hud")
@@ -63,8 +62,7 @@ content_scale_stretch = 1
 
 [node name="Sprite" type="Sprite2D" parent="Window"]
 unique_name_in_owner = true
-position = Vector2(14, 13)
-scale = Vector2(1.5, 1.5)
+position = Vector2(9, 9)
 texture = ExtResource("2_2ykiy")
 
 [node name="BTPlayer" type="BTPlayer" parent="Window"]
@@ -74,8 +72,7 @@ blackboard_plan = SubResource("BlackboardPlan_vddew")
 
 [node name="FishArea" type="Area2D" parent="Window"]
 unique_name_in_owner = true
-position = Vector2(14, 13)
-scale = Vector2(1.5, 1.5)
+position = Vector2(9, 9)
 collision_mask = 0
 monitorable = false
 

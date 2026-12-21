@@ -118,6 +118,6 @@ size_flags_vertical = 4
 text = "Buy"
 
 [node name="Tank" parent="." instance=ExtResource("4_vauai")]
-tankSize = Vector2i(1280, 720)
+tankSize = Vector2i(768, 432)
 
 [connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/BuyButton" to="." method="OnBuyButtonPressed"]
