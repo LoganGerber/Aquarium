@@ -176,9 +176,10 @@ public partial class Fish : Node2D
 
 	public void UpdateWindowLocation()
 	{
-		Vector2 screenTopLeft = DisplayServer.ScreenGetPosition(embeddedWindow.CurrentScreen);
+		int primaryScreen = DisplayServer.GetPrimaryScreen();
+		Vector2 screenTopLeft = DisplayServer.ScreenGetPosition(primaryScreen);
 		Vector2 positionRatio = GlobalPosition / (Vector2)GetWindow().ContentScaleSize;
-		Vector2 mainScreenLocation = positionRatio * (Vector2)DisplayServer.ScreenGetSize(GetWindow().CurrentScreen);
+		Vector2 mainScreenLocation = positionRatio * (Vector2)DisplayServer.ScreenGetSize(primaryScreen);
 		embeddedWindow.Position = (Vector2I)(mainScreenLocation + screenTopLeft);
 	}
 }
