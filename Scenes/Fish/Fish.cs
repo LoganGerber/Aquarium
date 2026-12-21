@@ -106,7 +106,8 @@ public partial class Fish : Node2D
 		OnMainWindowSizeChanged();
 
 		embeddedWindow.CurrentScreen = GetWindow().CurrentScreen;
-		embeddedWindow.Position = DisplayServer.ScreenGetPosition(embeddedWindow.CurrentScreen) + (DisplayServer.ScreenGetSize(embeddedWindow.CurrentScreen) - embeddedWindow.Size) / 2;
+		// embeddedWindow.Position = DisplayServer.ScreenGetPosition(embeddedWindow.CurrentScreen) + (DisplayServer.ScreenGetSize(embeddedWindow.CurrentScreen) - embeddedWindow.Size) / 2;
+		UpdateWindowLocation();
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -122,6 +123,7 @@ public partial class Fish : Node2D
 
 
 		Position += moveVector;
+		UpdateWindowLocation();
 	}
 
 	public void SetID(int ID)
