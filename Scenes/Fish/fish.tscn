@@ -52,6 +52,7 @@ oversampling_override = 1.0
 size = Vector2i(18, 18)
 unresizable = true
 borderless = true
+always_on_top = true
 transparent = true
 minimize_disabled = true
 maximize_disabled = true
