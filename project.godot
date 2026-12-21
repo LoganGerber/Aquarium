@@ -45,6 +45,7 @@ gdscript/warnings/enum_variable_without_default=2
 window/size/viewport_width=800
 window/size/viewport_height=400
 window/size/resizable=false
+window/size/maximize_disabled=true
 window/size/window_width_override=1000
 window/size/window_height_override=500
 window/energy_saving/keep_screen_on=false
