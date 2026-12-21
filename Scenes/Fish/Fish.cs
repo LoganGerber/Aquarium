@@ -26,10 +26,6 @@ public partial class Fish : Node2D
 
 	private float bobPhase;
 
-	private Vector2I mainViewportDisplaySize;
-
-	private int mainViewportScreen = -1;
-
 
 
 	public int ID { get; set; }
