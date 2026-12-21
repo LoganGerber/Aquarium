@@ -6,6 +6,9 @@ public partial class Tank : Node2D
 	[Export]
 	private PackedScene fishScene;
 
+	[Export]
+	private Vector2I tankSize;
+
 
 	public override void _Ready()
 	{
@@ -30,6 +33,7 @@ public partial class Tank : Node2D
 		newFish.Name = $"Fish{newFish.ID}";
 		newFish.ID = fishData.ID;
 		newFish.Score = fishData.Score;
+		newFish.TankSize = tankSize;
 
 		AddChild(newFish);
 		MoveChild(newFish, 0);

@@ -18,8 +18,7 @@ public partial class Fish : Node2D
 	[Export]
 	private double speed;
 
-	[Export]
-	private Vector2I contentSize;
+	private Vector2I tankSize;
 
 	private bool isHovered;
 
@@ -87,6 +86,11 @@ public partial class Fish : Node2D
 		}
 	}
 
+	public Vector2I TankSize
+	{
+		set => tankSize = value;
+	}
+
 
 
 	public override void _Ready()
@@ -102,8 +106,9 @@ public partial class Fish : Node2D
 
 		embeddedWindow = GetNode<Window>("%Window");
 
-		GetWindow().SizeChanged += OnMainWindowSizeChanged;
-		OnMainWindowSizeChanged();
+		Vector2I mainScreenSize = DisplayServer.ScreenGetSize(DisplayServer.GetPrimaryScreen());
+		Vector2I windowSize = embeddedWindow.ContentScaleSize;
+		embeddedWindow.Size = windowSize * (mainScreenSize.X / tankSize.X);
 
 		embeddedWindow.CurrentScreen = GetWindow().CurrentScreen;
 		UpdateWindowLocation();
@@ -164,14 +169,6 @@ public partial class Fish : Node2D
 		{
 			speed = newSpeed;
 		}
-	}
-
-	public void OnMainWindowSizeChanged()
-	{
-		Vector2I windowSize = GetWindow().Size;
-		Vector2I rawSize = GetWindow().ContentScaleSize;
-
-		embeddedWindow.Size = contentSize * (windowSize.X / rawSize.X);
 	}
 
 	public void UpdateWindowLocation()
