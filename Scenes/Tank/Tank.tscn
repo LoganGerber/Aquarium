@@ -1,8 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://divdu2j1cjtll"]
+[gd_scene load_steps=3 format=3 uid="uid://1e60hgwyg0lb"]
 
 [ext_resource type="Script" uid="uid://c12x7q3elgkus" path="res://Scenes/Tank/Tank.cs" id="1_jhhls"]
-[ext_resource type="PackedScene" uid="uid://bkv4dgkjm5gn1" path="res://Scenes/Fish/Fish.tscn" id="2_jubk5"]
+[ext_resource type="PackedScene" uid="uid://bkv4dgkjm5gn1" path="res://Scenes/Fish/fish.tscn" id="2_jubk5"]
 
-[node name="Tank" type="Node"]
+[node name="Tank" type="Node2D"]
 script = ExtResource("1_jhhls")
 fishScene = ExtResource("2_jubk5")

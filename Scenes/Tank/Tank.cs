@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class Tank : Node
+public partial class Tank : Node2D
 {
 	[Export]
 	private PackedScene fishScene;
