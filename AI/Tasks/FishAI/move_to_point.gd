@@ -31,7 +31,5 @@ func _tick(delta: float) -> Status:
 
 	agent2D.global_position += moveVector
 
-	var screenTopLeft: Vector2i = DisplayServer.screen_get_position(agentWindow.current_screen)
-	# (position / rawMax * screenMax) + screenTopLeft
-	agentWindow.position = (agent2D.global_position / Vector2(agent2D.get_window().content_scale_size) * Vector2(DisplayServer.screen_get_size(agent2D.get_window().current_screen))) + Vector2(screenTopLeft)
+	agent2D.call("UpdateWindowLocation")
 	return RUNNING

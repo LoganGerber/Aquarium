@@ -106,7 +106,6 @@ public partial class Fish : Node2D
 		OnMainWindowSizeChanged();
 
 		embeddedWindow.CurrentScreen = GetWindow().CurrentScreen;
-		// embeddedWindow.Position = DisplayServer.ScreenGetPosition(embeddedWindow.CurrentScreen) + (DisplayServer.ScreenGetSize(embeddedWindow.CurrentScreen) - embeddedWindow.Size) / 2;
 		UpdateWindowLocation();
 	}
 
