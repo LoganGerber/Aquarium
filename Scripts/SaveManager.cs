@@ -30,6 +30,15 @@ public partial class SaveManager : Singleton<SaveManager>
 		Load();
 	}
 
+	public override void _Notification(int what)
+	{
+		if (what == NotificationWMCloseRequest)
+		{
+			Save();
+			GetTree().Quit();
+		}
+	}
+
 	private void Save()
 	{
 		saveDataCache.fishInfo = FishManager.Instance.GetAllFishData();

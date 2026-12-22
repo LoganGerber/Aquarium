@@ -8,7 +8,7 @@ public partial class DebugInputManager : Singleton<DebugInputManager>
 		{
 			if (key.Pressed && key.Keycode == Key.Escape)
 			{
-				GetTree().Quit();
+				GetTree().Root.PropagateNotification((int)NotificationWMCloseRequest);
 			}
 		}
 	}
