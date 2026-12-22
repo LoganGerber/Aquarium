@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using Godot.Collections;
 
 public partial class Tank : Node2D
 {
@@ -15,6 +16,11 @@ public partial class Tank : Node2D
 		base._Ready();
 
 		FishManager.Instance.FishAdded += OnFishAdded;
+		Array<FishData> savedFish = FishManager.Instance.GetAllFishData();
+		foreach (FishData fish in savedFish)
+		{
+			OnFishAdded(fish);
+		}
 	}
 
 
