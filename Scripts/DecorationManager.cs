@@ -1,30 +1,49 @@
 using System;
 using System.Reflection;
+using System.Linq;
 using Godot;
 using Godot.Collections;
+
+using SysCol = System.Collections.Generic;
 
 public partial class DecorationManager : Singleton<DecorationManager>
 {
 	[Signal]
-	public delegate void TankDecorationListUpdatedEventHandler(Array<DecorationData> decorationList);
+	public delegate void DecorationListUpdatedEventHandler(Array<DecorationData> decorationList);
 
 	[Signal]
-	public delegate void TankDecorationAddedEventHandler(DecorationData newDecoration);
+	public delegate void DecorationAddedEventHandler(DecorationData newDecoration);
 
 	[Signal]
-	public delegate void TankDecorationRemovedEventHandler(int ID);
+	public delegate void DecorationRemovedEventHandler(int ID);
 
 
-	private Array<DecorationData> allTankDecorations;
+	private Array<DecorationData> allDecorations;
 
 	private int maxID;
 
-	private Godot.Collections.Dictionary<string, PackedScene> tankDecorationScenes;
+	private SysCol::Dictionary<string, PackedScene> decorationScenes;
+
+	private SysCol::Dictionary<string, Type> decorationTypes;
 
 
 	public override void _Ready()
 	{
 		base._Ready();
+		SaveManager.Instance.GameLoad += OnSaveLoad;
+		OnSaveLoad(SaveManager.Instance.SaveDataCache);
+		DiscoverDecorationScenes();
+	}
+
+	public Array<DecorationData> GetAllDecorationData()
+	{
+		return new Array<DecorationData>(allDecorations);
+	}
+
+	public void DiscoverDecorationScenes()
+	{
+		decorationScenes = new SysCol::Dictionary<string, PackedScene>();
+		decorationTypes = new SysCol::Dictionary<string, Type>();
 
 		foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
 		{
@@ -38,8 +57,30 @@ public partial class DecorationManager : Singleton<DecorationManager>
 				}
 
 				PackedScene scene = ResourceLoader.Load<PackedScene>(attribute.ScenePath);
-				tankDecorationScenes[attribute.DecorationName] = scene;
+				decorationScenes[attribute.DecorationName] = scene;
+				decorationTypes[attribute.DecorationName] = type;
 			}
 		}
+	}
+
+	public void OnSaveLoad(SaveData data)
+	{
+		SetDecorationList(data.decorationInfo);
+	}
+
+	private void SetDecorationList(Array<DecorationData> decorations)
+	{
+		allDecorations = new Array<DecorationData>(decorations);
+
+		if (allDecorations.Count == 0)
+		{
+			maxID = 0;
+		}
+		else
+		{
+			maxID = allDecorations.Max((decoration) => decoration.ID);
+		}
+
+		EmitSignal(SignalName.DecorationListUpdated, allDecorations);
 	}
 }

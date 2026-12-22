@@ -2,6 +2,8 @@ using Godot;
 using Godot.Collections;
 using System.Linq;
 
+using SysCol = System.Collections.Generic;
+
 public partial class FishManager : Singleton<FishManager>
 {
 	[Signal]
@@ -14,9 +16,9 @@ public partial class FishManager : Singleton<FishManager>
 	public delegate void FishRemovedEventHandler(int ID);
 
 
-	private Dictionary<string, Texture2D> fishTexture;
+	private SysCol::Dictionary<string, Texture2D> fishTexture;
 
-	private Dictionary<string, Texture2D> fishOutlineTexture;
+	private SysCol::Dictionary<string, Texture2D> fishOutlineTexture;
 
 
 
@@ -33,8 +35,8 @@ public partial class FishManager : Singleton<FishManager>
 
 		string[] fishTypes = ConfigManager.Instance.GetAllFishTypes();
 
-		fishTexture = new Dictionary<string, Texture2D>();
-		fishOutlineTexture = new Dictionary<string, Texture2D>();
+		fishTexture = new SysCol::Dictionary<string, Texture2D>();
+		fishOutlineTexture = new SysCol::Dictionary<string, Texture2D>();
 		foreach (string fishType in fishTypes)
 		{
 			fishTexture[fishType] = GD.Load<Texture2D>(ConfigManager.Instance.GetTexturePath(fishType));

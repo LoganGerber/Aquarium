@@ -7,5 +7,8 @@ public partial class SaveData : Resource
 	public Array<FishData> fishInfo;
 
 	[Export]
+	public Array<DecorationData> decorationInfo;
+
+	[Export]
 	public int userMoney;
 }

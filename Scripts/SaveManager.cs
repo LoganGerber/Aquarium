@@ -43,6 +43,7 @@ public partial class SaveManager : Singleton<SaveManager>
 	{
 		saveDataCache.fishInfo = FishManager.Instance.GetAllFishData();
 		saveDataCache.userMoney = MoneyManager.Instance.GetCurrentMoney();
+		saveDataCache.decorationInfo = DecorationManager.Instance.GetAllDecorationData();
 
 		Error err = ResourceSaver.Save(saveDataCache, savePath);
 		if (err != Error.Ok)
@@ -62,9 +63,12 @@ public partial class SaveManager : Singleton<SaveManager>
 		}
 		else
 		{
-			saveDataCache = new SaveData();
-			saveDataCache.userMoney = 0;
-			saveDataCache.fishInfo = new Array<FishData>();
+			saveDataCache = new SaveData
+			{
+				userMoney = 0,
+				fishInfo = new Array<FishData>(),
+				decorationInfo = new Array<DecorationData>()
+			};
 		}
 	}
 }
