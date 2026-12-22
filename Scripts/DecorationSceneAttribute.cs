@@ -1,14 +1,8 @@
 using System;
 
 [AttributeUsage(AttributeTargets.Class, Inherited = false)]
-public class DecorationSceneAttribute : Attribute
+public class DecorationSceneAttribute(string decorationName, string scenePath) : Attribute
 {
-	public string DecorationName { get; }
-	public string ScenePath { get; }
-
-	public DecorationSceneAttribute(string decorationName, string scenePath)
-	{
-		DecorationName = decorationName;
-		ScenePath = scenePath;
-	}
+	public string DecorationName { get; } = decorationName;
+	public string ScenePath { get; } = scenePath;
 }
