@@ -5,6 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://cl0mum3aoe5u8" path="res://Assets/Custom/RingBackHalf.png" id="1_uxqep"]
 [ext_resource type="Texture2D" uid="uid://6m7gkukkagjc" path="res://Assets/Custom/RingFrontHalf.png" id="2_cllql"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xf3n"]
+size = Vector2(1, 64)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0xf3n"]
 shader = ExtResource("1_cllql")
 shader_parameter/Color = Color(1, 0, 0, 1)
@@ -13,25 +16,35 @@ shader_parameter/Color = Color(1, 0, 0, 1)
 shader = ExtResource("1_cllql")
 shader_parameter/Color = Color(1, 1, 1, 1)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xf3n"]
-size = Vector2(1, 64)
-
-[node name="Ring" type="Area2D"]
-collision_mask = 0
-monitorable = false
+[node name="Ring" type="Node2D"]
 script = ExtResource("1_0xf3n")
 
-[node name="BackHalf" type="Sprite2D" parent="."]
+[node name="Area2D" type="Area2D" parent="."]
+unique_name_in_owner = true
+collision_mask = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(5.5, 0)
+shape = SubResource("RectangleShape2D_0xf3n")
+
+[node name="Window" type="Window" parent="."]
+unique_name_in_owner = true
+oversampling_override = 1.0
+position = Vector2i(0, 36)
+size = Vector2i(25, 64)
+content_scale_size = Vector2i(25, 64)
+
+[node name="BackHalf" type="Sprite2D" parent="Window"]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_0xf3n")
 texture = ExtResource("1_uxqep")
 
-[node name="FrontHalf" type="Sprite2D" parent="."]
+[node name="FrontHalf" type="Sprite2D" parent="Window"]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_18gtb")
 texture = ExtResource("2_cllql")
 offset = Vector2(12.5, 0)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(5.5, 0)
-shape = SubResource("RectangleShape2D_0xf3n")
+[node name="Camera2D" type="Camera2D" parent="Window"]
+offset = Vector2(-6, -32)

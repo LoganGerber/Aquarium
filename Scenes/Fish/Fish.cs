@@ -1,11 +1,7 @@
 using Godot;
 
-public partial class Fish : Node2D
+public partial class Fish : WindowDisplayable
 {
-	private Sprite2D sprite;
-
-	private Window embeddedWindow;
-
 	[Export]
 	private string fishType;
 
@@ -18,7 +14,7 @@ public partial class Fish : Node2D
 	[Export]
 	private double speed;
 
-	private Vector2I tankSize;
+	private Sprite2D sprite;
 
 	private bool isHovered;
 
@@ -82,15 +78,12 @@ public partial class Fish : Node2D
 		}
 	}
 
-	public Vector2I TankSize
-	{
-		set => tankSize = value;
-	}
-
 
 
 	public override void _Ready()
 	{
+		base._Ready();
+
 		sprite = GetNode<Sprite2D>("%Sprite");
 		sprite.Texture = texture;
 
@@ -99,15 +92,6 @@ public partial class Fish : Node2D
 
 		speed = ConfigManager.Instance.GetFishSpeed(fishType);
 		ConfigManager.Instance.SpeedUpdated += OnSpeedUpdated;
-
-		embeddedWindow = GetNode<Window>("%Window");
-
-		Vector2I mainScreenSize = DisplayServer.ScreenGetSize(DisplayServer.GetPrimaryScreen());
-		Vector2I windowSize = embeddedWindow.ContentScaleSize;
-		embeddedWindow.Size = windowSize * (mainScreenSize.X / tankSize.X);
-
-		embeddedWindow.CurrentScreen = GetWindow().CurrentScreen;
-		UpdateWindowLocation();
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -165,14 +149,5 @@ public partial class Fish : Node2D
 		{
 			speed = newSpeed;
 		}
-	}
-
-	public void UpdateWindowLocation()
-	{
-		int primaryScreen = DisplayServer.GetPrimaryScreen();
-		Vector2 screenTopLeft = DisplayServer.ScreenGetPosition(primaryScreen);
-		Vector2 positionRatio = GlobalPosition / (Vector2)GetWindow().ContentScaleSize;
-		Vector2 mainScreenLocation = positionRatio * (Vector2)DisplayServer.ScreenGetSize(primaryScreen);
-		embeddedWindow.Position = (Vector2I)(mainScreenLocation + screenTopLeft);
 	}
 }

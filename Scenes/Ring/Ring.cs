@@ -1,6 +1,6 @@
 using Godot;
 
-public partial class Ring : Area2D
+public partial class Ring : WindowDisplayable
 {
 	private Sprite2D backHalf;
 
@@ -14,7 +14,7 @@ public partial class Ring : Area2D
 		backHalf = GetNode<Sprite2D>("%BackHalf");
 		frontHalf = GetNode<Sprite2D>("%FrontHalf");
 
-		AreaEntered += OnAreaEntered;
+		// AreaEntered += OnAreaEntered;
 	}
 
 
