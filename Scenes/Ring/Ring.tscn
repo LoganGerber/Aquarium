@@ -31,7 +31,6 @@ shape = SubResource("RectangleShape2D_0xf3n")
 [node name="Window" type="Window" parent="."]
 unique_name_in_owner = true
 oversampling_override = 1.0
-position = Vector2i(0, 36)
 size = Vector2i(25, 64)
 content_scale_size = Vector2i(25, 64)
 
