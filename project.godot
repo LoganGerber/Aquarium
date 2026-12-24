@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 SaveManager="*res://Scripts/SaveManager.cs"
 FishConfigManager="*res://Scripts/FishConfigManager.cs"
+DecorationConfigManager="*res://Scripts/DecorationConfigManager.cs"
 FishManager="*res://Scripts/FishManager.cs"
 DecorationManager="*res://Scripts/DecorationManager.cs"
 MoneyManager="*res://Scripts/MoneyManager.cs"

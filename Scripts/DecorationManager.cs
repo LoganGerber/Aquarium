@@ -68,6 +68,7 @@ public partial class DecorationManager : Singleton<DecorationManager>
 		SetDecorationList(data.decorationInfo);
 	}
 
+
 	private void SetDecorationList(Array<DecorationData> decorations)
 	{
 		allDecorations = new Array<DecorationData>(decorations);
