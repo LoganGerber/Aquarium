@@ -2,8 +2,6 @@ using Godot;
 using Godot.Collections;
 using System.Linq;
 
-using SysCol = System.Collections.Generic;
-
 public partial class FishManager : Singleton<FishManager>
 {
 	[Signal]
