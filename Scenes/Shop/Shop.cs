@@ -44,18 +44,18 @@ public partial class Shop : PanelContainer
 		selectedFishCost = GetNode<Label>("%SelectedFishCost");
 		buyButton = GetNode<Button>("%BuyButton");
 
-		string[] allFishTypes = ConfigManager.Instance.GetAllFishTypes();
+		string[] allFishTypes = FishConfigManager.Instance.GetAllFishTypes();
 		int currentMoney = MoneyManager.Instance.GetCurrentMoney();
 
 		moneyLabel.Text = $"${currentMoney}";
 
 		foreach (string fish in allFishTypes)
 		{
-			int fishPrice = ConfigManager.Instance.GetFishCost(fish);
+			int fishPrice = FishConfigManager.Instance.GetFishCost(fish);
 
 			FishSelection fishButton = fishSelectionScene.Instantiate<FishSelection>();
 			fishButton.Text = fish + "\n$" + fishPrice.ToString();
-			fishButton.Icon = FishManager.Instance.GetFishTexture(fish);
+			fishButton.Icon = FishConfigManager.Instance.GetTexture(fish);
 			fishButton.FishType = fish;
 			fishButton.Cost = fishPrice;
 			fishButton.ButtonGroup = fishButtonGroup;
@@ -100,7 +100,7 @@ public partial class Shop : PanelContainer
 	{
 		string fishType = (fishButtonGroup.GetPressedButton() as FishSelection).FishType;
 		EmitSignal(SignalName.BuyButtonPressed, fishType);
-		if (MoneyManager.Instance.SpendMoney(ConfigManager.Instance.GetFishCost(fishType)))
+		if (MoneyManager.Instance.SpendMoney(FishConfigManager.Instance.GetFishCost(fishType)))
 		{
 			FishManager.Instance.AddFish(fishType);
 		}
@@ -117,7 +117,7 @@ public partial class Shop : PanelContainer
 		foreach (FishSelection fishButton in fishButtons)
 		{
 			string fishType = fishButton.FishType;
-			int fishPrice = ConfigManager.Instance.GetFishCost(fishType);
+			int fishPrice = FishConfigManager.Instance.GetFishCost(fishType);
 
 			if (fishPrice <= newMoney)
 			{

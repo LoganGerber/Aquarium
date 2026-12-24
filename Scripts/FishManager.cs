@@ -16,11 +16,6 @@ public partial class FishManager : Singleton<FishManager>
 	public delegate void FishRemovedEventHandler(int ID);
 
 
-	private SysCol::Dictionary<string, Texture2D> fishTexture;
-
-	private SysCol::Dictionary<string, Texture2D> fishOutlineTexture;
-
-
 
 	private Array<FishData> allFish;
 
@@ -33,15 +28,7 @@ public partial class FishManager : Singleton<FishManager>
 		SaveManager.Instance.GameLoad += OnSaveLoad;
 		SetFishList(SaveManager.Instance.SaveDataCache.fishInfo);
 
-		string[] fishTypes = ConfigManager.Instance.GetAllFishTypes();
-
-		fishTexture = new SysCol::Dictionary<string, Texture2D>();
-		fishOutlineTexture = new SysCol::Dictionary<string, Texture2D>();
-		foreach (string fishType in fishTypes)
-		{
-			fishTexture[fishType] = GD.Load<Texture2D>(ConfigManager.Instance.GetTexturePath(fishType));
-			fishOutlineTexture[fishType] = GD.Load<Texture2D>(ConfigManager.Instance.GetOutlineTexturePath(fishType));
-		}
+		string[] fishTypes = FishConfigManager.Instance.GetAllFishTypes();
 	}
 
 	public FishData GetFishDataByID(int ID)
@@ -88,15 +75,5 @@ public partial class FishManager : Singleton<FishManager>
 		}
 
 		EmitSignal(SignalName.FishListUpdated, allFish);
-	}
-
-	public Texture2D GetFishTexture(string fishType)
-	{
-		return fishTexture[fishType];
-	}
-
-	public Texture2D GetFishOutlineTexture(string fishType)
-	{
-		return fishOutlineTexture[fishType];
 	}
 }

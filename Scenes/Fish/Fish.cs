@@ -39,10 +39,10 @@ public partial class Fish : WindowDisplayable
 		{
 			fishType = value;
 
-			texture = FishManager.Instance.GetFishTexture(fishType);
-			outlineTexture = FishManager.Instance.GetFishOutlineTexture(fishType);
-			bobSpeed = ConfigManager.Instance.GetFishBobSpeed(fishType);
-			speed = ConfigManager.Instance.GetFishSpeed(fishType);
+			texture = FishConfigManager.Instance.GetTexture(fishType);
+			outlineTexture = FishConfigManager.Instance.GetOutlineTexture(fishType);
+			bobSpeed = FishConfigManager.Instance.GetFishBobSpeed(fishType);
+			speed = FishConfigManager.Instance.GetFishSpeed(fishType);
 
 			if (IsNodeReady())
 			{
@@ -87,11 +87,11 @@ public partial class Fish : WindowDisplayable
 		sprite = GetNode<Sprite2D>("%Sprite");
 		sprite.Texture = texture;
 
-		bobSpeed = ConfigManager.Instance.GetFishBobSpeed(fishType);
-		ConfigManager.Instance.BobSpeedUpdated += OnBobSpeedUpdated;
+		bobSpeed = FishConfigManager.Instance.GetFishBobSpeed(fishType);
+		FishConfigManager.Instance.BobSpeedUpdated += OnBobSpeedUpdated;
 
-		speed = ConfigManager.Instance.GetFishSpeed(fishType);
-		ConfigManager.Instance.SpeedUpdated += OnSpeedUpdated;
+		speed = FishConfigManager.Instance.GetFishSpeed(fishType);
+		FishConfigManager.Instance.SpeedUpdated += OnSpeedUpdated;
 	}
 
 	public override void _PhysicsProcess(double delta)

@@ -1,7 +1,7 @@
-using System;
+using System.Collections.Generic;
 using Godot;
 
-public partial class ConfigManager : Singleton<ConfigManager>
+public partial class FishConfigManager : Singleton<FishConfigManager>
 {
 	[Signal]
 	public delegate void CostUpdatedEventHandler(string fishType, int newCost);
@@ -26,12 +26,18 @@ public partial class ConfigManager : Singleton<ConfigManager>
 
 	private ulong configModifiedTime;
 
+	private Dictionary<string, Texture2D> fishTexture;
+
+	private Dictionary<string, Texture2D> fishOutlineTexture;
+
 
 
 	public override void _Ready()
 	{
 		base._Ready();
 		configCache = new ConfigFile();
+		fishTexture = new Dictionary<string, Texture2D>();
+		fishOutlineTexture = new Dictionary<string, Texture2D>();
 		ParseConfigFile();
 	}
 
@@ -67,6 +73,16 @@ public partial class ConfigManager : Singleton<ConfigManager>
 	public string GetOutlineTexturePath(string fishType)
 	{
 		return configCache.GetValue(fishType, "outlineTexture").AsString();
+	}
+
+	public Texture2D GetTexture(string fishType)
+	{
+		return fishTexture[fishType];
+	}
+
+	public Texture2D GetOutlineTexture(string fishType)
+	{
+		return fishOutlineTexture[fishType];
 	}
 
 	public string[] GetAllFishTypes()
@@ -108,11 +124,13 @@ public partial class ConfigManager : Singleton<ConfigManager>
 
 			if (configCache.GetValue(fishType, "texture", "").AsString() != texturePath)
 			{
+				fishTexture[fishType] = GD.Load<Texture2D>(texturePath);
 				EmitSignal(SignalName.TextureUpdated, fishType, texturePath);
 			}
 
 			if (configCache.GetValue(fishType, "outlineTexture", "").AsString() != outlineTexturePath)
 			{
+				fishOutlineTexture[fishType] = GD.Load<Texture2D>(outlineTexturePath);
 				EmitSignal(SignalName.OutlineTextureUpdated, fishType, outlineTexturePath);
 			}
 		}
