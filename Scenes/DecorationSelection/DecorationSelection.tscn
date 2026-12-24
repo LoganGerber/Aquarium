@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://bybcbwaprjwur"]
+
+[ext_resource type="Texture2D" uid="uid://5i06k2kuuwgv" path="res://Assets/Pixel Gnome Fishing Pack/Salt Water/Crab - Dungeness.png" id="1_6tej2"]
+[ext_resource type="Script" uid="uid://djnswqm5lo0c3" path="res://Scenes/DecorationSelection/DecorationSelection.cs" id="2_5eips"]
+
+[node name="DecorationSelection" type="Button"]
+offset_right = 60.0
+offset_bottom = 78.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 8
+toggle_mode = true
+text = "test text"
+icon = ExtResource("1_6tej2")
+autowrap_mode = 3
+icon_alignment = 1
+vertical_icon_alignment = 0
+script = ExtResource("2_5eips")

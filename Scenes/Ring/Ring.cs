@@ -1,5 +1,6 @@
 using Godot;
 
+[DecorationScene("Ring", "res://Scenes/Ring/Ring.tscn")]
 public partial class Ring : WindowDisplayable
 {
 	private Sprite2D backHalf;

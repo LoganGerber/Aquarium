@@ -1,22 +1,13 @@
-[gd_scene load_steps=8 format=3 uid="uid://dpch5gn1jc36"]
+[gd_scene load_steps=7 format=3 uid="uid://dpch5gn1jc36"]
 
 [ext_resource type="Script" uid="uid://dqjf0sycdydhf" path="res://Scenes/Shop/Shop.cs" id="1_lgpxb"]
-[ext_resource type="PackedScene" uid="uid://bjno2tq77b1td" path="res://Scenes/FishSelection/FishSelection.tscn" id="2_ora3x"]
+[ext_resource type="PackedScene" uid="uid://bjno2tq77b1td" path="res://Scenes/ShopSelection/ShopSelection.tscn" id="2_wcs23"]
 [ext_resource type="ButtonGroup" uid="uid://bgafo81ky64kt" path="res://Scenes/Shop/FishShopButtonGroup.tres" id="3_lgpxb"]
 [ext_resource type="PackedScene" uid="uid://1e60hgwyg0lb" path="res://Scenes/Tank/Tank.tscn" id="4_vauai"]
+[ext_resource type="Theme" uid="uid://clj3p0mmeuo7v" path="res://Scenes/Shop/ScrollContainerTheme.tres" id="4_wcs23"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vauai"]
 bg_color = Color(0.49747366, 0.49747372, 0.49747354, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lgpxb"]
-bg_color = Color(0.36, 0.36, 0.36, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="Theme" id="Theme_vauai"]
-VScrollBar/styles/grabber = SubResource("StyleBoxFlat_lgpxb")
 
 [node name="Shop" type="PanelContainer"]
 custom_minimum_size = Vector2(600, 0)
@@ -27,7 +18,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_vauai")
 script = ExtResource("1_lgpxb")
-fishSelectionScene = ExtResource("2_ora3x")
+shopSelectionScene = ExtResource("2_wcs23")
 fishButtonGroup = ExtResource("3_lgpxb")
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
@@ -41,16 +32,38 @@ theme_override_constants/margin_bottom = 5
 layout_mode = 2
 theme_override_constants/separation = 5
 
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer"]
+[node name="TabContainer" type="TabContainer" parent="MarginContainer/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
+current_tab = 0
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/HBoxContainer/PanelContainer"]
+[node name="Fish" type="PanelContainer" parent="MarginContainer/HBoxContainer/TabContainer"]
 layout_mode = 2
-theme = SubResource("Theme_vauai")
+size_flags_horizontal = 3
+metadata/_tab_index = 0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/HBoxContainer/TabContainer/Fish"]
+layout_mode = 2
+theme = ExtResource("4_wcs23")
 follow_focus = true
 
-[node name="FishOptions" type="GridContainer" parent="MarginContainer/HBoxContainer/PanelContainer/ScrollContainer"]
+[node name="FishOptions" type="GridContainer" parent="MarginContainer/HBoxContainer/TabContainer/Fish/ScrollContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 5
+
+[node name="Decorations" type="PanelContainer" parent="MarginContainer/HBoxContainer/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/HBoxContainer/TabContainer/Decorations"]
+layout_mode = 2
+theme = ExtResource("4_wcs23")
+follow_focus = true
+
+[node name="DecorationOptions" type="GridContainer" parent="MarginContainer/HBoxContainer/TabContainer/Decorations/ScrollContainer"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3

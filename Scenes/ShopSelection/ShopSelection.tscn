@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://bjno2tq77b1td"]
+
+[ext_resource type="Texture2D" uid="uid://d3xtgjvfaocdf" path="res://Assets/Pixel Gnome Fishing Pack/Fresh Water/Angelfish.png" id="1_gwo5t"]
+[ext_resource type="Script" uid="uid://bqcd2mf7ejwoo" path="res://Scenes/ShopSelection/ShopSelection.cs" id="2_2heor"]
+
+[node name="ShopSelection" type="Button"]
+offset_right = 60.0
+offset_bottom = 78.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 8
+toggle_mode = true
+text = "test text"
+icon = ExtResource("1_gwo5t")
+autowrap_mode = 3
+icon_alignment = 1
+vertical_icon_alignment = 0
+script = ExtResource("2_2heor")
