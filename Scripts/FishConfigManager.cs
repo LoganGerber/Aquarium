@@ -13,10 +13,10 @@ public partial class FishConfigManager : Singleton<FishConfigManager>
 	public delegate void SpeedUpdatedEventHandler(string fishType, float newSpeed);
 
 	[Signal]
-	public delegate void TextureUpdatedEventHandler(string fishType, string newTexturePath);
+	public delegate void TextureUpdatedEventHandler(string fishType, Texture2D newTexture);
 
 	[Signal]
-	public delegate void OutlineTextureUpdatedEventHandler(string fishType, string newOutlineTexturePath);
+	public delegate void OutlineTextureUpdatedEventHandler(string fishType, Texture2D newOutlineTexture);
 
 
 
@@ -125,13 +125,13 @@ public partial class FishConfigManager : Singleton<FishConfigManager>
 			if (configCache.GetValue(fishType, "texture", "").AsString() != texturePath)
 			{
 				fishTexture[fishType] = GD.Load<Texture2D>(texturePath);
-				EmitSignal(SignalName.TextureUpdated, fishType, texturePath);
+				EmitSignal(SignalName.TextureUpdated, fishType, fishTexture[fishType]);
 			}
 
 			if (configCache.GetValue(fishType, "outlineTexture", "").AsString() != outlineTexturePath)
 			{
 				fishOutlineTexture[fishType] = GD.Load<Texture2D>(outlineTexturePath);
-				EmitSignal(SignalName.OutlineTextureUpdated, fishType, outlineTexturePath);
+				EmitSignal(SignalName.OutlineTextureUpdated, fishType, fishOutlineTexture[fishType]);
 			}
 		}
 
