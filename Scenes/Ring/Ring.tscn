@@ -25,25 +25,32 @@ collision_mask = 0
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-position = Vector2(5.5, 0)
 shape = SubResource("RectangleShape2D_0xf3n")
 
 [node name="Window" type="Window" parent="."]
 unique_name_in_owner = true
+transparent_bg = true
 oversampling_override = 1.0
 size = Vector2i(25, 64)
+unresizable = true
+transparent = true
+minimize_disabled = true
+maximize_disabled = true
 content_scale_size = Vector2i(25, 64)
+content_scale_mode = 2
+content_scale_aspect = 1
+content_scale_stretch = 1
 
 [node name="BackHalf" type="Sprite2D" parent="Window"]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_0xf3n")
 texture = ExtResource("1_uxqep")
+offset = Vector2(-6, 0)
 
 [node name="FrontHalf" type="Sprite2D" parent="Window"]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_18gtb")
 texture = ExtResource("2_cllql")
-offset = Vector2(12.5, 0)
+offset = Vector2(6.5, 0)
 
 [node name="Camera2D" type="Camera2D" parent="Window"]
-offset = Vector2(-6, -32)
