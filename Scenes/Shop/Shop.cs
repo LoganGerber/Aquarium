@@ -4,17 +4,16 @@ using System.Collections.Generic;
 public partial class Shop : PanelContainer
 {
 	[Signal]
-	public delegate void BuyButtonPressedEventHandler(string selectedFish);
+	public delegate void BuyButtonPressedEventHandler(string selectedItem, int purchaseType);
 
 
 	[Export]
 	private PackedScene shopSelectionScene;
 
 	[Export]
-	private ButtonGroup fishButtonGroup;
+	private ButtonGroup shopButtonGroup;
 
-	[Export]
-	private ButtonGroup decorButtonGroup;
+	private Tank tank;
 
 	private GridContainer fishOptionsGrid;
 
@@ -28,13 +27,13 @@ public partial class Shop : PanelContainer
 
 	private Label moneyLabel;
 
-	private TextureRect selectedFishTexture;
+	private TextureRect selectedItemTexture;
 
-	private Label selectedFishName;
+	private Label selectedItemName;
 
 	private Label costText;
 
-	private Label selectedFishCost;
+	private Label selectedItemCost;
 
 
 
@@ -46,13 +45,15 @@ public partial class Shop : PanelContainer
 		fishButtons = new List<ShopSelection>();
 		decorButtons = new List<ShopSelection>();
 
+		tank = GetNode<Tank>("%Tank");
+
 		fishOptionsGrid = GetNode<GridContainer>("%FishOptions");
 		decorOptionsGrid = GetNode<GridContainer>("%DecorationOptions");
 		moneyLabel = GetNode<Label>("%MoneyLabel");
-		selectedFishTexture = GetNode<TextureRect>("%SelectedFishTexture");
-		selectedFishName = GetNode<Label>("%SelectedFishName");
+		selectedItemTexture = GetNode<TextureRect>("%SelectedFishTexture");
+		selectedItemName = GetNode<Label>("%SelectedFishName");
 		costText = GetNode<Label>("%CostText");
-		selectedFishCost = GetNode<Label>("%SelectedFishCost");
+		selectedItemCost = GetNode<Label>("%SelectedFishCost");
 		buyButton = GetNode<Button>("%BuyButton");
 
 		int currentMoney = MoneyManager.Instance.GetCurrentMoney();
@@ -69,7 +70,7 @@ public partial class Shop : PanelContainer
 			fishButton.Icon = FishConfigManager.Instance.GetTexture(fish);
 			fishButton.SelectionName = fish;
 			fishButton.Cost = fishPrice;
-			fishButton.ButtonGroup = fishButtonGroup;
+			fishButton.ButtonGroup = shopButtonGroup;
 			fishButton.Type = ShopSelection.PurchaseType.Fish;
 			if (fishPrice > currentMoney)
 			{
@@ -87,8 +88,6 @@ public partial class Shop : PanelContainer
 			fishOptionsGrid.AddChild(fishButton);
 		}
 
-		fishButtonGroup.Pressed += OnFishSelected;
-
 
 
 		string[] allDecorations = DecorationConfigManager.Instance.GetAllDecorations();
@@ -98,9 +97,12 @@ public partial class Shop : PanelContainer
 			int decorPrice = DecorationConfigManager.Instance.GetDecorationCost(decoration);
 
 			ShopSelection decorButton = shopSelectionScene.Instantiate<ShopSelection>();
-			decorButton.Cost = decorPrice;
+			decorButton.Text = decoration + "\n$" + decorPrice.ToString();
 			decorButton.Icon = DecorationConfigManager.Instance.GetIcon(decoration);
-
+			decorButton.SelectionName = decoration;
+			decorButton.Cost = decorPrice;
+			decorButton.ButtonGroup = shopButtonGroup;
+			decorButton.Type = ShopSelection.PurchaseType.Decoration;
 			if (decorPrice > currentMoney)
 			{
 				decorButton.Disabled = true;
@@ -117,6 +119,11 @@ public partial class Shop : PanelContainer
 			decorOptionsGrid.AddChild(decorButton);
 		}
 
+
+
+		shopButtonGroup.Pressed += OnShopItemSelected;
+
+
 		buyButton.Disabled = true;
 		buyButton.FocusMode = FocusModeEnum.None;
 
@@ -124,25 +131,39 @@ public partial class Shop : PanelContainer
 		MoneyManager.Instance.MoneyRemoved += OnMoneyChanged;
 	}
 
-	public void OnFishSelected(BaseButton button)
+	public void OnShopItemSelected(BaseButton button)
 	{
 		buyButton.Disabled = false;
 		buyButton.FocusMode = FocusModeEnum.All;
 
 		ShopSelection selection = button as ShopSelection;
-		selectedFishTexture.Texture = selection.Icon;
-		selectedFishName.Text = selection.SelectionName;
+		selectedItemTexture.Texture = selection.Icon;
+		selectedItemName.Text = selection.SelectionName;
 		costText.Visible = true;
-		selectedFishCost.Text = $"${selection.Cost}";
+		selectedItemCost.Text = $"${selection.Cost}";
 	}
 
 	public void OnBuyButtonPressed()
 	{
-		string fishType = (fishButtonGroup.GetPressedButton() as ShopSelection).SelectionName;
-		EmitSignal(SignalName.BuyButtonPressed, fishType);
-		if (MoneyManager.Instance.SpendMoney(FishConfigManager.Instance.GetFishCost(fishType)))
+		ShopSelection pressedButton = shopButtonGroup.GetPressedButton() as ShopSelection;
+		string itemType = pressedButton.SelectionName;
+
+		if (pressedButton.Type == ShopSelection.PurchaseType.Fish)
 		{
-			FishManager.Instance.AddFish(fishType);
+			EmitSignal(SignalName.BuyButtonPressed, itemType, (int)pressedButton.Type);
+			if (MoneyManager.Instance.SpendMoney(FishConfigManager.Instance.GetFishCost(itemType)))
+			{
+				FishManager.Instance.AddFish(itemType);
+			}
+		}
+		else if (pressedButton.Type == ShopSelection.PurchaseType.Decoration)
+		{
+			EmitSignal(SignalName.BuyButtonPressed, itemType, (int)pressedButton.Type);
+			if (MoneyManager.Instance.SpendMoney(DecorationConfigManager.Instance.GetDecorationCost(itemType)))
+			{
+				Vector2I tankSize = tank.TankSize;
+				DecorationManager.Instance.AddDecoration(itemType, new Vector2(tankSize.X / 2, tankSize.Y / 2), new Godot.Collections.Dictionary<string, Variant>());
+			}
 		}
 	}
 
@@ -152,7 +173,7 @@ public partial class Shop : PanelContainer
 
 		moneyLabel.Text = $"${newMoney}";
 
-		ShopSelection selectedFish = fishButtonGroup.GetPressedButton() as ShopSelection;
+		ShopSelection selectedFish = shopButtonGroup.GetPressedButton() as ShopSelection;
 
 		foreach (ShopSelection fishButton in fishButtons)
 		{
@@ -175,10 +196,10 @@ public partial class Shop : PanelContainer
 					buyButton.Disabled = true;
 					buyButton.FocusMode = FocusModeEnum.None;
 
-					selectedFishTexture.Texture = null;
-					selectedFishName.Text = "";
+					selectedItemTexture.Texture = null;
+					selectedItemName.Text = "";
 					costText.Visible = false;
-					selectedFishCost.Text = "";
+					selectedItemCost.Text = "";
 				}
 			}
 		}
