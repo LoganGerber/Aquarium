@@ -1,5 +1,6 @@
 using Godot;
 using System.Collections.Generic;
+using System.Linq;
 
 public partial class Shop : PanelContainer
 {
@@ -173,26 +174,35 @@ public partial class Shop : PanelContainer
 
 		moneyLabel.Text = $"${newMoney}";
 
-		ShopSelection selectedFish = shopButtonGroup.GetPressedButton() as ShopSelection;
+		ShopSelection selectedButton = shopButtonGroup.GetPressedButton() as ShopSelection;
 
-		foreach (ShopSelection fishButton in fishButtons)
+		foreach (ShopSelection shopButton in fishButtons.Union(decorButtons))
 		{
-			string fishType = fishButton.SelectionName;
-			int fishPrice = FishConfigManager.Instance.GetFishCost(fishType);
-
-			if (fishPrice <= newMoney)
+			string itemType = shopButton.SelectionName;
+			int itemPrice = int.MaxValue;
+			switch (shopButton.Type)
 			{
-				fishButton.Disabled = false;
-				fishButton.FocusMode = FocusModeEnum.All;
+				case ShopSelection.PurchaseType.Fish:
+					itemPrice = FishConfigManager.Instance.GetFishCost(itemType);
+					break;
+				case ShopSelection.PurchaseType.Decoration:
+					itemPrice = DecorationConfigManager.Instance.GetDecorationCost(itemType);
+					break;
+			}
+
+			if (itemPrice <= newMoney)
+			{
+				shopButton.Disabled = false;
+				shopButton.FocusMode = FocusModeEnum.All;
 			}
 			else
 			{
-				fishButton.Disabled = true;
-				fishButton.FocusMode = FocusModeEnum.None;
+				shopButton.Disabled = true;
+				shopButton.FocusMode = FocusModeEnum.None;
 
-				if (fishButton == selectedFish)
+				if (shopButton == selectedButton)
 				{
-					fishButton.ButtonPressed = false;
+					shopButton.ButtonPressed = false;
 					buyButton.Disabled = true;
 					buyButton.FocusMode = FocusModeEnum.None;
 
