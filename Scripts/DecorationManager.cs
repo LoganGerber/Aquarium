@@ -12,7 +12,7 @@ public partial class DecorationManager : Singleton<DecorationManager>
 	public delegate void DecorationListUpdatedEventHandler(Array<DecorationData> decorationList);
 
 	[Signal]
-	public delegate void DecorationAddedEventHandler(DecorationData newDecoration);
+	public delegate void DecorationAddedEventHandler(DecorationData decorationData, BaseDecoration newDecoration);
 
 	[Signal]
 	public delegate void DecorationRemovedEventHandler(int ID);
@@ -66,6 +66,16 @@ public partial class DecorationManager : Singleton<DecorationManager>
 	public void OnSaveLoad(SaveData data)
 	{
 		SetDecorationList(data.decorationInfo);
+	}
+
+	public void AddDecoration(string decorationType, Vector2 location, Dictionary<string, Variant> data)
+	{
+		DecorationData decorationData = new DecorationData(++maxID, decorationType, location, data);
+		allDecorations.Add(decorationData);
+		BaseDecoration newDecoration = decorationScenes[decorationType].Instantiate<BaseDecoration>();
+		newDecoration.InstantiateFromRawData(data);
+		newDecoration.GlobalPosition = location;
+		EmitSignal(SignalName.DecorationAdded, decorationData, newDecoration);
 	}
 
 
