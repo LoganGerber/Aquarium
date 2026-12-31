@@ -1,13 +1,13 @@
 using Godot;
 using Godot.Collections;
 
-public abstract partial class DecorationData : Resource
+public partial class DecorationData : Resource
 {
 	[Export]
 	public int ID;
 
 	[Export]
-	public Vector2I Location;
+	public Vector2 Location;
 
 	[Export]
 	public string DecorationType;
@@ -21,7 +21,7 @@ public abstract partial class DecorationData : Resource
 
 	}
 
-	public DecorationData(int id, Vector2I location, string decorationType, Dictionary<string, Variant> data)
+	public DecorationData(int id, string decorationType, Vector2 location, Dictionary<string, Variant> data)
 	{
 		ID = id;
 		Location = location;
