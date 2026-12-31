@@ -2,6 +2,10 @@ using Godot;
 
 public abstract partial class WindowDisplayable : Node2D
 {
+	[Export]
+	private Vector2I SpriteSize;
+
+
 	protected Window embeddedWindow;
 
 	protected Vector2I tankSize;
@@ -16,9 +20,9 @@ public abstract partial class WindowDisplayable : Node2D
 	public override void _Ready()
 	{
 		embeddedWindow = GetNode<Window>("%Window");
+		embeddedWindow.ContentScaleSize = SpriteSize;
 		Vector2I mainScreenSize = DisplayServer.ScreenGetSize(DisplayServer.GetPrimaryScreen());
-		Vector2I windowSize = embeddedWindow.ContentScaleSize;
-		embeddedWindow.Size = windowSize * (mainScreenSize.X / tankSize.X);
+		embeddedWindow.Size = SpriteSize * (mainScreenSize.X / tankSize.X);
 
 		embeddedWindow.CurrentScreen = GetWindow().CurrentScreen;
 		UpdateWindowLocation();
