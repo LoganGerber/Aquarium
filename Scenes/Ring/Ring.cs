@@ -1,7 +1,8 @@
 using Godot;
+using Godot.Collections;
 
 [DecorationScene("Ring", "res://Scenes/Ring/Ring.tscn")]
-public partial class Ring : WindowDisplayable
+public partial class Ring : BaseDecoration
 {
 	private Sprite2D backHalf;
 
@@ -16,6 +17,11 @@ public partial class Ring : WindowDisplayable
 		frontHalf = GetNode<Sprite2D>("%FrontHalf");
 
 		// AreaEntered += OnAreaEntered;
+	}
+
+	public override void InstantiateFromRawData(Dictionary<string, Variant> decorationData)
+	{
+
 	}
 
 
