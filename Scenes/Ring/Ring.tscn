@@ -18,6 +18,7 @@ shader_parameter/Color = Color(1, 1, 1, 1)
 
 [node name="Ring" type="Node2D"]
 script = ExtResource("1_0xf3n")
+SpriteSize = Vector2i(26, 64)
 
 [node name="Area2D" type="Area2D" parent="."]
 unique_name_in_owner = true
@@ -33,24 +34,26 @@ transparent_bg = true
 oversampling_override = 1.0
 size = Vector2i(25, 64)
 unresizable = true
+borderless = true
 transparent = true
 minimize_disabled = true
 maximize_disabled = true
 content_scale_size = Vector2i(25, 64)
 content_scale_mode = 2
 content_scale_aspect = 1
-content_scale_stretch = 1
 
 [node name="BackHalf" type="Sprite2D" parent="Window"]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_0xf3n")
 texture = ExtResource("1_uxqep")
-offset = Vector2(-6, 0)
+centered = false
+offset = Vector2(-12, -32)
 
 [node name="FrontHalf" type="Sprite2D" parent="Window"]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_18gtb")
 texture = ExtResource("2_cllql")
-offset = Vector2(6.5, 0)
+centered = false
+offset = Vector2(0, -32)
 
 [node name="Camera2D" type="Camera2D" parent="Window"]
