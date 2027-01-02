@@ -42,7 +42,7 @@ root_task = SubResource("BTSequence_pwqnw")
 script = ExtResource("1_r17d5")
 texture = ExtResource("2_2ykiy")
 outlineTexture = ExtResource("3_g2hud")
-SpriteSize = Vector2i(16, 16)
+SpriteSize = Vector2i(18, 18)
 
 [node name="Window" type="Window" parent="."]
 unique_name_in_owner = true
