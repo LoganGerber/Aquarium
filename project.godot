@@ -62,6 +62,7 @@ project/assembly_name="Aquarium"
 [layer_names]
 
 2d_physics/layer_1="Fish"
+2d_physics/layer_2="Drag"
 
 [limbo_ai]
 
