@@ -16,6 +16,15 @@ public abstract partial class WindowDisplayable : Node2D
 		set => tankSize = value;
 	}
 
+	public Vector2 ScreenRatio
+	{
+		get
+		{
+			Vector2 mainScreenSize = DisplayServer.ScreenGetSize(DisplayServer.GetPrimaryScreen());
+			return mainScreenSize / tankSize;
+		}
+	}
+
 
 	public override void _Ready()
 	{
