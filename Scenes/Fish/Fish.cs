@@ -125,7 +125,7 @@ public partial class Fish : WindowDisplayable
 		IsHovered = false;
 	}
 
-	public void OnFishAreaInputEvent(Node _, InputEvent ev, int __)
+	public void OnFishAreaInputEvent(Node _, InputEvent ev, long __)
 	{
 		if (ev is InputEventMouseButton mouseEvent
 			&& mouseEvent.Pressed
