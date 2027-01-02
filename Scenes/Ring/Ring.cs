@@ -2,7 +2,7 @@ using Godot;
 using Godot.Collections;
 
 [DecorationScene("Ring", "res://Scenes/Ring/Ring.tscn")]
-public partial class Ring : BaseDecoration
+public partial class Ring : DragableDecoration
 {
 	private Sprite2D backHalf;
 

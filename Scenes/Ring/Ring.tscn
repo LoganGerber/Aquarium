@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://dclp12mseahun"]
+[gd_scene load_steps=9 format=3 uid="uid://dclp12mseahun"]
 
 [ext_resource type="Script" uid="uid://2x0cvwpbtsbd" path="res://Scenes/Ring/Ring.cs" id="1_0xf3n"]
 [ext_resource type="Shader" uid="uid://ujsumf6tcyl2" path="res://Scenes/Ring/BasicRingShader.tres" id="1_cllql"]
@@ -16,13 +16,17 @@ shader_parameter/Color = Color(1, 0, 0, 1)
 shader = ExtResource("1_cllql")
 shader_parameter/Color = Color(1, 1, 1, 1)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_18gtb"]
+size = Vector2(26, 64)
+
 [node name="Ring" type="Node2D"]
 script = ExtResource("1_0xf3n")
 SpriteSize = Vector2i(26, 64)
 
 [node name="Area2D" type="Area2D" parent="."]
 unique_name_in_owner = true
-collision_mask = 0
+collision_layer = 0
+input_pickable = false
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
@@ -31,6 +35,8 @@ shape = SubResource("RectangleShape2D_0xf3n")
 [node name="Window" type="Window" parent="."]
 unique_name_in_owner = true
 transparent_bg = true
+canvas_item_default_texture_filter = 0
+physics_object_picking = true
 oversampling_override = 1.0
 size = Vector2i(25, 64)
 unresizable = true
@@ -41,6 +47,7 @@ maximize_disabled = true
 content_scale_size = Vector2i(25, 64)
 content_scale_mode = 2
 content_scale_aspect = 1
+content_scale_stretch = 1
 
 [node name="BackHalf" type="Sprite2D" parent="Window"]
 unique_name_in_owner = true
@@ -57,3 +64,13 @@ centered = false
 offset = Vector2(0, -32)
 
 [node name="Camera2D" type="Camera2D" parent="Window"]
+
+[node name="DragArea" type="Area2D" parent="Window"]
+unique_name_in_owner = true
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Window/DragArea"]
+shape = SubResource("RectangleShape2D_18gtb")
