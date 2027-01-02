@@ -32,7 +32,7 @@ public abstract partial class WindowDisplayable : Node2D
 	{
 		int primaryScreen = DisplayServer.GetPrimaryScreen();
 		Vector2 screenTopLeft = DisplayServer.ScreenGetPosition(primaryScreen);
-		Vector2 positionRatio = GlobalPosition / (Vector2)GetWindow().ContentScaleSize;
+		Vector2 positionRatio = GlobalPosition / tankSize;
 		Vector2 mainScreenLocation = positionRatio * (Vector2)DisplayServer.ScreenGetSize(primaryScreen);
 		embeddedWindow.Position = (Vector2I)(mainScreenLocation + screenTopLeft);
 	}
